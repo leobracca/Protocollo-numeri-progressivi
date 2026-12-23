@@ -12,5 +12,15 @@ import java.util.ArrayList;
  * @author lbrac
  */
 public class Server {
+    private int porta;
+    private ArrayList<ClientHandler> clients;
+    private Coda coda;
+    
+    public Server(int porta){
+        this.porta = porta;
+        this.clients = new ArrayList<>();
+        this.coda = new Coda();
+    }
+    
     
 }
