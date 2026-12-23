@@ -16,4 +16,33 @@ public class MessageManager {
         this.coda = coda;
         this.handler = handler;
     }
+    
+    public void manage(String messaggio){
+        if(messaggio == null || messaggio.trim().isEmpty()){
+            handler.setAnswer("Comando non inserito");
+            return;
+        }
+        
+        String comando = messaggio.trim().toUpperCase();
+        
+        switch(comando){
+            case "N":
+                int n = coda.nuovoNumero();
+                handler.setAnswer("Il tuo numero è: " + n);
+                break;
+                
+            case "C":
+                int nCorrente = coda.getNCorrente();
+                handler.setAnswer("Numero attuale: " + nCorrente);
+                break;
+
+            case "P":
+                int prossimo = coda.prossimoNumero();
+                handler.setAnswer("Avanzato al numero: " + prossimo);
+                break;
+            default:
+                handler.setAnswer("Comando errato");
+                break;
+        }
+    }
 }

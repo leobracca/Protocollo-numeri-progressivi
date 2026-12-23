@@ -31,7 +31,7 @@ public class ClientHandler extends Thread {
             this.out = new PrintWriter(client.getOutputStream(), true);
             
             while((messaggio = input.readLine()) != null){
-                messageManager.menage(messaggio);
+                MessageManager.manage(messaggio);
             }
         }
         
