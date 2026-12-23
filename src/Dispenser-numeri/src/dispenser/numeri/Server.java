@@ -22,5 +22,22 @@ public class Server {
         this.coda = new Coda();
     }
     
-    
+    public void avvia(){
+        System.out.println("Server avviato nella porta " + porta);
+        
+        try(ServerSocket serverSocket = new ServerSocket(porta)){
+            while(true){
+                Socket client = serverSocket.accept();
+                System.out.println("Nuovo client connesso " + client.getInetAddress());
+                
+                ClientHandler handler = new ClientHandler(client, coda);
+                clients.add(handler);
+                handler.start();
+            }
+        }
+        
+        catch(IOException e){
+            System.out.println("Errore " + e.getMessage());
+        }
+    }
 }
