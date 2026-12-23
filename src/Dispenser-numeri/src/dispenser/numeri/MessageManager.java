@@ -9,5 +9,11 @@ package dispenser.numeri;
  * @author lbrac
  */
 public class MessageManager {
+    private Coda coda;
+    private ClientHandler handler;
     
+    public MessageManager(Coda coda, ClientHandler handler){
+        this.coda = coda;
+        this.handler = handler;
+    }
 }
