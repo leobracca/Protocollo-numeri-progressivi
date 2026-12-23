@@ -13,7 +13,7 @@ import java.net.Socket;
  *
  * @author lbrac
  */
-public class ClientHandler {
+public class ClientHandler extends Thread {
     private Socket client;
     private MessageManager message;
     private PrintWriter out;
@@ -21,5 +21,41 @@ public class ClientHandler {
     public ClientHandler(Socket client, Coda coda){
         this.client = client;
         this.message = new MessageManager(coda, this);
+    }
+    
+    @Override
+    public void run(){
+        try{
+            String messaggio;
+            BufferedReader input = new BufferedReader(new InputStreamReader(client.getInputStream()));
+            this.out = new PrintWriter(client.getOutputStream(), true);
+            
+            while((messaggio = input.readLine()) != null){
+                messageManager.menage(messaggio);
+            }
+        }
+        
+        catch(IOException e){
+            System.out.println("Connessione chiusa con " + getClientIP());
+        } 
+        
+        finally{
+            try{
+                client.close();
+            }
+            catch(IOException e){
+                System.out.println("Errore nel chiudere un client");
+            }
+        }
+    }
+    
+    public InetAddress getClientIP(){
+        return client.getInetAddress();
+    }
+    
+    public void setAnswer(String answer){
+        if(out != null){
+            out.println(answer);
+        }
     }
 }
