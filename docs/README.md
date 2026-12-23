@@ -12,8 +12,6 @@
 
 - Gestire correttamente le richieste contemporane da più client
 
-
-
 ## Consegna:
 
 - Diagramma di sequenza di una comunicazione
@@ -26,22 +24,20 @@
 
 - Prove di funzionamento del programma
 
-
-
 ## Comandi del protocollo
-
-- Usare ';' per dividere il messaggio
-
-- Usare carattere '\n' per identificare la fine del messaggio
 
 - 'N' per richiedere un nuovo numero progressivo
 
+- 'S' per controllare lo stato del proprio biglietto
+
 - 'C' per chiedere il numero corrente
 
+- 'R' per rinunciare al proprio biglietto
+
 - 'P' per far avanzare il numero
+
+- 'NOME' per poter inserire il nome
 
 - 'K' per la risposta positiva
 
 - 'E' per un errore
-
-
