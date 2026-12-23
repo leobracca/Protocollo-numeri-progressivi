@@ -3,91 +3,91 @@ classDiagram
 
 direction TB
 
-class Gestore {
+class Server{
 
-    -ArrayList~ClientHandler~ clients
+    -ArrayList~ClientHandler~ clients
 
-    -Coda coda
+    -Coda coda
 
-    +main(String[] args) void
+    +main(String[] args) void
 
 }
 
 class ServerSocket {
 
-    +ServerSocket(int port)
+    +ServerSocket(int port)
 
-    +accept() Socket
+    +accept() Socket
 
 }
 
 class Thread {
 
-    +run() void
+    +run() void
 
-    +start() void
+    +start() void
 
 }
 
 class Socket {
 
-    +getInputStream() InputStream
+    +getInputStream() InputStream
 
-    +getOutputStream() OutputStream
+    +getOutputStream() OutputStream
 
-    +getInetAddress() InetAddress
+    +getInetAddress() InetAddress
 
 }
 
 class ClientHandler {
 
-    -Socket client
+    -Socket client
 
-    -MessageManager messageManager
+    -MessageManager messageManager
 
-    +ClientHandler(Socket client, Coda coda)
+    +ClientHandler(Socket client, Coda coda)
 
-    +run() void
+    +run() void
 
-    +getMyIp() InetAddress
+    +getMyIp() InetAddress
 
-    +setAnswer(String answer) void
+    +setAnswer(String answer) void
 
 }
 
 class MessageManager {
 
-    -Coda coda
+    -Coda coda
 
-    -ClientHandler handler
+    -ClientHandler handler
 
-    +MessageManager(Coda coda, ClientHandler handler)
+    +MessageManager(Coda coda, ClientHandler handler)
 
-    +manage(String msg) void
+    +manage(String msg) void
 
 }
 
 class Coda {
 
-    -int ultimoEmesso
+    -int ultimoEmesso
 
-    -int numeroCorrente
+    -int numeroCorrente
 
-    +Coda()
+    +Coda()
 
-    +nuovoNumero() int
+    +nuovoNumero() int
 
-    +getCorrente() int
+    +getCorrente() int
 
-    +avanza() int
+    +avanza() int
 
 }
 
-Gestore o-- "1" ServerSocket
+Server o-- "1" ServerSocket
 
-Gestore o-- "0..*" ClientHandler : clients
+Server o-- "0..*" ClientHandler : clients
 
-Gestore o-- "1" Coda : coda
+Server o-- "1" Coda : coda
 
 ClientHandler --|> Thread : is a
 
@@ -99,5 +99,3 @@ MessageManager --> "1" ClientHandler : handler
 
 MessageManager o-- "1" Coda : coda
 ```
-
-
