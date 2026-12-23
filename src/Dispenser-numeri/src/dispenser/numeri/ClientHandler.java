@@ -14,11 +14,13 @@ import java.net.Socket;
  * @author lbrac
  */
 public class ClientHandler extends Thread {
+    private Sessione sessione;
     private Socket client;
     private MessageManager message;
     private PrintWriter out;
     
     public ClientHandler(Socket client, Coda coda){
+        this.sessione = new Sessione();
         this.client = client;
         this.message = new MessageManager(coda, this);
     }
@@ -57,5 +59,9 @@ public class ClientHandler extends Thread {
         if(out != null){
             out.println(answer);
         }
+    }
+    
+    public Sessione getSessione(){
+        return sessione;
     }
 }
