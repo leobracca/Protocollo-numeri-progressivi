@@ -16,4 +16,36 @@ public class Sessione {
         this.nome = null;
         this.nBiglietto = -1;
     }
+    
+    public String getNome(){
+        return nome;
+    }
+    
+    public void setNome(String nome){
+        this.nome = nome;
+    }
+    
+    public boolean hasNome(){
+        if(nome != null && !nome.trim().isEmpty()){
+            return true;
+        }
+        
+        return false;
+    }
+    
+    public int getNBiglietto(){
+        return nBiglietto;
+    }
+    
+    public void setNBiglietto(int nBiglietto){
+        this.nBiglietto = nBiglietto;
+    }
+    
+    public boolean hasBiglietto(){
+        return nBiglietto != -1;
+    }
+    
+    public void rBiglietto(){
+        this.nBiglietto = -1;
+    }
 }
