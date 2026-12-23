@@ -9,5 +9,6 @@ package dispenser.numeri;
  * @author lbrac
  */
 public class Coda {
-    
+    private int nAssegnato = 0;
+    private int nCorrente = 0;
 }
